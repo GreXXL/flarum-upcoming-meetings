@@ -10,7 +10,7 @@ grexxl-upcoming-meetings:
       too_large: The calendar file is larger than 5 MB.
       unreachable: The calendar could not be downloaded. Check that it is shared publicly.
     permissions:
-      view_label: View the upcoming meetings widget and its join links
+      view_label: View Upcoming Meetings Widget
     settings:
       cache_minutes_label: Minutes to cache the calendar
       days_ahead_label: How many days to look ahead

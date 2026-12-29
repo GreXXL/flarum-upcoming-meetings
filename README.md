@@ -32,7 +32,7 @@ The join link must be in the event's location, description, URL or conference fi
 
 ## Who sees what
 
-- Access is a normal Flarum permission: **View the upcoming meetings widget and its join links** (in the admin area
+- Access is a normal Flarum permission: **View Upcoming Meetings Widget** (in the admin area
   under *Permissions*, or on the extension's *Permissions* tab).
 - Members have it by default. To limit it, click the permission and pick one or more groups instead of *Members*.
   Admins always have it.
