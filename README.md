@@ -9,10 +9,10 @@ meetings from a public calendar, with a button to join the call.
 
 ## Install
 
-Until the package is on Packagist, put this folder in `packages/` in your forum's root:
+The package is not on Packagist yet, so add the GitHub repository first. Run this in your forum's root:
 
 ```bash
-composer config repositories.upcoming-meetings path "packages/*"
+composer config repositories.upcoming-meetings vcs https://github.com/GreXXL/flarum-upcoming-meetings
 composer require grexxl/upcoming-meetings:@dev
 ```
 

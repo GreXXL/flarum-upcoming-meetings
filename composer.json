@@ -3,6 +3,11 @@
     "description": "A FoF Forum Widgets widget that lists upcoming meetings from a public Google, iCloud or Microsoft calendar, with join links.",
     "type": "flarum-extension",
     "license": "MIT",
+    "homepage": "https://github.com/GreXXL/flarum-upcoming-meetings",
+    "support": {
+        "issues": "https://github.com/GreXXL/flarum-upcoming-meetings/issues",
+        "source": "https://github.com/GreXXL/flarum-upcoming-meetings"
+    },
     "keywords": ["flarum", "widget", "calendar", "ical", "meetings"],
     "require": {
         "php": "^8.3",
