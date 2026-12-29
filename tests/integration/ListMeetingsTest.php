@@ -59,6 +59,34 @@ class ListMeetingsTest extends TestCase
     }
 
     #[Test]
+    public function access_can_be_limited_to_chosen_groups(): void
+    {
+        $this->prepareDatabase([
+            User::class => [
+                ['id' => 3, 'username' => 'teammate', 'email' => 'teammate@machine.local', 'is_email_confirmed' => 1],
+            ],
+            Group::class => [['id' => 100, 'name_singular' => 'Team', 'name_plural' => 'Team']],
+            'group_user' => [['user_id' => 3, 'group_id' => 100]],
+            'group_permission' => [['permission' => 'grexxl-upcoming-meetings.view', 'group_id' => 100]],
+        ]);
+        // Take away the default grant to all members.
+        $this->database()->table('group_permission')
+            ->where('permission', 'grexxl-upcoming-meetings.view')
+            ->where('group_id', Group::MEMBER_ID)
+            ->delete();
+
+        $this->assertSame(403, $this->get(2)[0], 'member outside the group');
+        $this->assertSame(200, $this->get(3)[0], 'member of the group');
+        $this->assertSame(200, $this->get(1)[0], 'admin');
+        $this->assertContains($this->get(null)[0], [401, 403], 'guest');
+
+        foreach ([2 => false, 3 => true] as $userId => $expected) {
+            $body = json_decode((string) $this->send($this->request('GET', '/api', ['authenticatedAs' => $userId]))->getBody(), true);
+            $this->assertSame($expected, $body['data']['attributes']['canViewUpcomingMeetings']);
+        }
+    }
+
+    #[Test]
     public function members_get_meetings_limited_by_the_setting(): void
     {
         $this->setting('grexxl-upcoming-meetings.limit', 2);

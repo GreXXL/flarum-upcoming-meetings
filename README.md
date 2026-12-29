@@ -32,8 +32,11 @@ The join link must be in the event's location, description, URL or conference fi
 
 ## Who sees what
 
-- Members can see the widget by default. Guests only if you grant the permission. Anyone who can see the widget can join
-  with its links, so think before opening it to guests.
+- Access is a normal Flarum permission: **View the upcoming meetings widget and its join links** (in the admin area
+  under *Permissions*, or on the extension's *Permissions* tab).
+- Members have it by default. To limit it, click the permission and pick one or more groups instead of *Members*.
+  Admins always have it.
+- Guests only see the widget if you choose *Everyone*. Anyone who can see it can join with its links.
 - The calendar address stays on the server.
 - Events marked private or confidential and cancelled events are not listed.
 - Event descriptions and attendees are never sent to the browser. Titles and locations are.
