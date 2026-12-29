@@ -1,0 +1,33 @@
+grexxl-upcoming-meetings:
+  admin:
+    check:
+      blocked_host: The address points to a private or reserved network and was not contacted.
+      button: Test calendar feed
+      help: Save your changes first, then test.
+      invalid_url: "Enter a public https:// or webcal:// calendar address and save."
+      not_a_calendar: "The address did not return an iCalendar (.ics) file. Copy the iCal address, not the web page address."
+      success: "{count, plural, =0 {The feed works, but has no upcoming events.} one {The feed works: # upcoming event.} other {The feed works: # upcoming events.}}"
+      too_large: The calendar file is larger than 5 MB.
+      unreachable: The calendar could not be downloaded. Check that it is shared publicly.
+    permissions:
+      view_label: View upcoming meetings and join links
+    settings:
+      cache_minutes_label: Minutes to cache the calendar
+      days_ahead_label: How many days to look ahead
+      feed_url_help: "The public iCal (.ics or webcal://) address from Google Calendar, iCloud or Outlook. It is never sent to visitors."
+      feed_url_label: Calendar feed address
+      limit_label: Number of meetings to show
+      title_help: Leave empty for "Upcoming meetings".
+      title_label: Widget title
+
+  lib:
+    widget:
+      details: Event details
+      empty: No upcoming meetings.
+      join: Join online
+      join_with: "Join with {provider}"
+      now: Now
+      retry: Try again
+      title: Upcoming meetings
+      unavailable: The calendar is not available right now.
+      untitled: Busy

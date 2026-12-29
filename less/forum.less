@@ -1,0 +1,55 @@
+.UpcomingMeetingsWidget {
+  &-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  &-item {
+    overflow-wrap: anywhere;
+
+    & + & {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--body-bg);
+    }
+  }
+
+  &-when,
+  &-location {
+    font-size: 12px;
+    color: var(--muted-color);
+  }
+
+  &-title {
+    font-weight: bold;
+    color: var(--text-color);
+  }
+
+  &-now {
+    display: inline-block;
+    margin-inline-end: 6px;
+    padding: 0 6px;
+    border-radius: var(--border-radius);
+    background: var(--primary-color);
+    color: var(--body-bg);
+    font-weight: bold;
+  }
+
+  // The widget box has the same background as a default button.
+  &-join {
+    margin-top: 6px;
+    padding-inline: 8px;
+    font-size: 12px;
+    white-space: normal;
+
+    &:not(.Button--primary) {
+      background: var(--body-bg);
+    }
+  }
+
+  &-empty {
+    margin: 0;
+    color: var(--muted-color);
+  }
+}
